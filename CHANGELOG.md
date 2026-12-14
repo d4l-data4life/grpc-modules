@@ -9,8 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `ParticipantCodeErrorReason` enum (research-pillars types): machine-readable reasons for participant-code errors, attached as `google.rpc.ErrorInfo` (HUB-6932).
-- `pkg/utils/errorinfo`: helpers to attach (`Error`) and read (`ParticipantCodeReason`, `ClientCode`) these reasons without changing the gRPC code or message.
+- Machine-readable reasons for participant-code errors (HUB-6932).
 
 ### Changed
 
