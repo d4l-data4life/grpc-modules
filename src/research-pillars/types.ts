@@ -337,6 +337,96 @@ export function codeStatusToJSON(object: CodeStatus): string {
   }
 }
 
+/**
+ * Machine-readable reason of a failed participant-code operation (e.g. AssignCode).
+ * research-pillars attaches the value name as google.rpc.ErrorInfo.reason (domain
+ * "research-pillars") to the gRPC status, so that callers can tell apart cases
+ * sharing one gRPC code. The gRPC code and message stay unchanged.
+ * See pkg/utils/errorinfo for helpers.
+ */
+export enum ParticipantCodeErrorReason {
+  PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED = 0,
+  /** PARTICIPANT_CODE_USED - The participation code is already assigned to another donor. gRPC InvalidArgument. */
+  PARTICIPANT_CODE_USED = 1,
+  /** PARTICIPANT_CODE_NOT_FOUND - The participation code does not exist for the program. gRPC NotFound. */
+  PARTICIPANT_CODE_NOT_FOUND = 2,
+  /** PARTICIPANT_CODE_INVALID_PARAMS - Code or ALP ID missing from the request. gRPC InvalidArgument. */
+  PARTICIPANT_CODE_INVALID_PARAMS = 3,
+  /** ALP_ID_ALREADY_HAS_CODE - The donor (ALP ID) already has a different participation code. gRPC AlreadyExists. */
+  ALP_ID_ALREADY_HAS_CODE = 4,
+  /** PROGRAM_NAME_MISSING - No program name in the request. gRPC InvalidArgument. */
+  PROGRAM_NAME_MISSING = 5,
+  /** PROGRAM_NOT_FOUND - The program does not exist. gRPC InvalidArgument. */
+  PROGRAM_NOT_FOUND = 6,
+  /** PROGRAM_ENDED - The program has ended. gRPC InvalidArgument. */
+  PROGRAM_ENDED = 7,
+  /** INTERNAL_ERROR - Unexpected server-side failure. gRPC Internal. */
+  INTERNAL_ERROR = 8,
+  UNRECOGNIZED = -1,
+}
+
+export function participantCodeErrorReasonFromJSON(object: any): ParticipantCodeErrorReason {
+  switch (object) {
+    case 0:
+    case "PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED":
+      return ParticipantCodeErrorReason.PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED;
+    case 1:
+    case "PARTICIPANT_CODE_USED":
+      return ParticipantCodeErrorReason.PARTICIPANT_CODE_USED;
+    case 2:
+    case "PARTICIPANT_CODE_NOT_FOUND":
+      return ParticipantCodeErrorReason.PARTICIPANT_CODE_NOT_FOUND;
+    case 3:
+    case "PARTICIPANT_CODE_INVALID_PARAMS":
+      return ParticipantCodeErrorReason.PARTICIPANT_CODE_INVALID_PARAMS;
+    case 4:
+    case "ALP_ID_ALREADY_HAS_CODE":
+      return ParticipantCodeErrorReason.ALP_ID_ALREADY_HAS_CODE;
+    case 5:
+    case "PROGRAM_NAME_MISSING":
+      return ParticipantCodeErrorReason.PROGRAM_NAME_MISSING;
+    case 6:
+    case "PROGRAM_NOT_FOUND":
+      return ParticipantCodeErrorReason.PROGRAM_NOT_FOUND;
+    case 7:
+    case "PROGRAM_ENDED":
+      return ParticipantCodeErrorReason.PROGRAM_ENDED;
+    case 8:
+    case "INTERNAL_ERROR":
+      return ParticipantCodeErrorReason.INTERNAL_ERROR;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return ParticipantCodeErrorReason.UNRECOGNIZED;
+  }
+}
+
+export function participantCodeErrorReasonToJSON(object: ParticipantCodeErrorReason): string {
+  switch (object) {
+    case ParticipantCodeErrorReason.PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED:
+      return "PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED";
+    case ParticipantCodeErrorReason.PARTICIPANT_CODE_USED:
+      return "PARTICIPANT_CODE_USED";
+    case ParticipantCodeErrorReason.PARTICIPANT_CODE_NOT_FOUND:
+      return "PARTICIPANT_CODE_NOT_FOUND";
+    case ParticipantCodeErrorReason.PARTICIPANT_CODE_INVALID_PARAMS:
+      return "PARTICIPANT_CODE_INVALID_PARAMS";
+    case ParticipantCodeErrorReason.ALP_ID_ALREADY_HAS_CODE:
+      return "ALP_ID_ALREADY_HAS_CODE";
+    case ParticipantCodeErrorReason.PROGRAM_NAME_MISSING:
+      return "PROGRAM_NAME_MISSING";
+    case ParticipantCodeErrorReason.PROGRAM_NOT_FOUND:
+      return "PROGRAM_NOT_FOUND";
+    case ParticipantCodeErrorReason.PROGRAM_ENDED:
+      return "PROGRAM_ENDED";
+    case ParticipantCodeErrorReason.INTERNAL_ERROR:
+      return "INTERNAL_ERROR";
+    case ParticipantCodeErrorReason.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
 export interface Questionnaire {
   name: string;
   version: string;
