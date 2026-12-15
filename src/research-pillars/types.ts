@@ -337,13 +337,6 @@ export function codeStatusToJSON(object: CodeStatus): string {
   }
 }
 
-/**
- * Machine-readable reason of a failed participant-code operation (e.g. AssignCode).
- * research-pillars attaches the value name as google.rpc.ErrorInfo.reason (domain
- * "research-pillars") to the gRPC status, so that callers can tell apart cases
- * sharing one gRPC code. The gRPC code and message stay unchanged.
- * See pkg/utils/errorinfo for helpers.
- */
 export enum ParticipantCodeErrorReason {
   PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED = 0,
   /** PARTICIPANT_CODE_USED - The participation code is already assigned to another donor. gRPC InvalidArgument. */

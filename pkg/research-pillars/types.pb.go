@@ -326,11 +326,6 @@ func (CodeStatus) EnumDescriptor() ([]byte, []int) {
 	return file_research_pillars_types_proto_rawDescGZIP(), []int{4}
 }
 
-// Machine-readable reason of a failed participant-code operation (e.g. AssignCode).
-// research-pillars attaches the value name as google.rpc.ErrorInfo.reason (domain
-// "research-pillars") to the gRPC status, so that callers can tell apart cases
-// sharing one gRPC code. The gRPC code and message stay unchanged.
-// See pkg/utils/errorinfo for helpers.
 type ParticipantCodeErrorReason int32
 
 const (
