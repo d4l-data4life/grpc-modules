@@ -330,22 +330,16 @@ type ParticipantCodeErrorReason int32
 
 const (
 	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED ParticipantCodeErrorReason = 0
-	// The participation code is already assigned to another donor. gRPC InvalidArgument.
-	ParticipantCodeErrorReason_PARTICIPANT_CODE_USED ParticipantCodeErrorReason = 1
-	// The participation code does not exist for the program. gRPC NotFound.
-	ParticipantCodeErrorReason_PARTICIPANT_CODE_NOT_FOUND ParticipantCodeErrorReason = 2
-	// Code or ALP ID missing from the request. gRPC InvalidArgument.
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_USED                     ParticipantCodeErrorReason = 1
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_NOT_FOUND                ParticipantCodeErrorReason = 2
+	// Participation code or ALP ID missing from the request.
 	ParticipantCodeErrorReason_PARTICIPANT_CODE_INVALID_PARAMS ParticipantCodeErrorReason = 3
-	// The donor (ALP ID) already has a different participation code. gRPC AlreadyExists.
+	// The donor (ALP ID) already has a different participation code.
 	ParticipantCodeErrorReason_ALP_ID_ALREADY_HAS_CODE ParticipantCodeErrorReason = 4
-	// No program name in the request. gRPC InvalidArgument.
-	ParticipantCodeErrorReason_PROGRAM_NAME_MISSING ParticipantCodeErrorReason = 5
-	// The program does not exist. gRPC InvalidArgument.
-	ParticipantCodeErrorReason_PROGRAM_NOT_FOUND ParticipantCodeErrorReason = 6
-	// The program has ended. gRPC InvalidArgument.
-	ParticipantCodeErrorReason_PROGRAM_ENDED ParticipantCodeErrorReason = 7
-	// Unexpected server-side failure. gRPC Internal.
-	ParticipantCodeErrorReason_INTERNAL_ERROR ParticipantCodeErrorReason = 8
+	ParticipantCodeErrorReason_PROGRAM_NAME_MISSING    ParticipantCodeErrorReason = 5
+	ParticipantCodeErrorReason_PROGRAM_NOT_FOUND       ParticipantCodeErrorReason = 6
+	ParticipantCodeErrorReason_PROGRAM_ENDED           ParticipantCodeErrorReason = 7
+	ParticipantCodeErrorReason_INTERNAL_ERROR          ParticipantCodeErrorReason = 8
 )
 
 // Enum value maps for ParticipantCodeErrorReason.

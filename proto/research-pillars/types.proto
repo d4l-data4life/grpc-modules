@@ -169,21 +169,15 @@ message ParticipantCode {
 
 enum ParticipantCodeErrorReason {
   PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED = 0;
-  // The participation code is already assigned to another donor. gRPC InvalidArgument.
   PARTICIPANT_CODE_USED = 1;
-  // The participation code does not exist for the program. gRPC NotFound.
   PARTICIPANT_CODE_NOT_FOUND = 2;
-  // Code or ALP ID missing from the request. gRPC InvalidArgument.
+  // Participation code or ALP ID missing from the request.
   PARTICIPANT_CODE_INVALID_PARAMS = 3;
-  // The donor (ALP ID) already has a different participation code. gRPC AlreadyExists.
+  // The donor (ALP ID) already has a different participation code.
   ALP_ID_ALREADY_HAS_CODE = 4;
-  // No program name in the request. gRPC InvalidArgument.
   PROGRAM_NAME_MISSING = 5;
-  // The program does not exist. gRPC InvalidArgument.
   PROGRAM_NOT_FOUND = 6;
-  // The program has ended. gRPC InvalidArgument.
   PROGRAM_ENDED = 7;
-  // Unexpected server-side failure. gRPC Internal.
   INTERNAL_ERROR = 8;
 }
 

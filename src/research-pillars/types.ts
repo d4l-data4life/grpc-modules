@@ -339,21 +339,15 @@ export function codeStatusToJSON(object: CodeStatus): string {
 
 export enum ParticipantCodeErrorReason {
   PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED = 0,
-  /** PARTICIPANT_CODE_USED - The participation code is already assigned to another donor. gRPC InvalidArgument. */
   PARTICIPANT_CODE_USED = 1,
-  /** PARTICIPANT_CODE_NOT_FOUND - The participation code does not exist for the program. gRPC NotFound. */
   PARTICIPANT_CODE_NOT_FOUND = 2,
-  /** PARTICIPANT_CODE_INVALID_PARAMS - Code or ALP ID missing from the request. gRPC InvalidArgument. */
+  /** PARTICIPANT_CODE_INVALID_PARAMS - Participation code or ALP ID missing from the request. */
   PARTICIPANT_CODE_INVALID_PARAMS = 3,
-  /** ALP_ID_ALREADY_HAS_CODE - The donor (ALP ID) already has a different participation code. gRPC AlreadyExists. */
+  /** ALP_ID_ALREADY_HAS_CODE - The donor (ALP ID) already has a different participation code. */
   ALP_ID_ALREADY_HAS_CODE = 4,
-  /** PROGRAM_NAME_MISSING - No program name in the request. gRPC InvalidArgument. */
   PROGRAM_NAME_MISSING = 5,
-  /** PROGRAM_NOT_FOUND - The program does not exist. gRPC InvalidArgument. */
   PROGRAM_NOT_FOUND = 6,
-  /** PROGRAM_ENDED - The program has ended. gRPC InvalidArgument. */
   PROGRAM_ENDED = 7,
-  /** INTERNAL_ERROR - Unexpected server-side failure. gRPC Internal. */
   INTERNAL_ERROR = 8,
   UNRECOGNIZED = -1,
 }
