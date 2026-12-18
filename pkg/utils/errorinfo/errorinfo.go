@@ -45,7 +45,9 @@ func ParticipantCodeReason(err error) (reason researchpillars.ParticipantCodeErr
 	return researchpillars.ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED, false
 }
 
+const reasonPrefix = "PARTICIPANT_CODE_ERROR_REASON_"
+
 // ClientCode returns the reason as HTTP clients see it, e.g. "participant_code_used".
 func ClientCode(reason researchpillars.ParticipantCodeErrorReason) string {
-	return strings.ToLower(reason.String())
+	return strings.ToLower(strings.TrimPrefix(reason.String(), reasonPrefix))
 }

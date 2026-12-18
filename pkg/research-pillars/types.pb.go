@@ -329,42 +329,42 @@ func (CodeStatus) EnumDescriptor() ([]byte, []int) {
 type ParticipantCodeErrorReason int32
 
 const (
-	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED ParticipantCodeErrorReason = 0
-	ParticipantCodeErrorReason_PARTICIPANT_CODE_USED                     ParticipantCodeErrorReason = 1
-	ParticipantCodeErrorReason_PARTICIPANT_CODE_NOT_FOUND                ParticipantCodeErrorReason = 2
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED                ParticipantCodeErrorReason = 0
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_USED      ParticipantCodeErrorReason = 1
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_NOT_FOUND ParticipantCodeErrorReason = 2
 	// Participation code or ALP ID missing from the request.
-	ParticipantCodeErrorReason_PARTICIPANT_CODE_INVALID_PARAMS ParticipantCodeErrorReason = 3
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_INVALID_PARAMS ParticipantCodeErrorReason = 3
 	// The donor (ALP ID) already has a different participation code.
-	ParticipantCodeErrorReason_ALP_ID_ALREADY_HAS_CODE ParticipantCodeErrorReason = 4
-	ParticipantCodeErrorReason_PROGRAM_NAME_MISSING    ParticipantCodeErrorReason = 5
-	ParticipantCodeErrorReason_PROGRAM_NOT_FOUND       ParticipantCodeErrorReason = 6
-	ParticipantCodeErrorReason_PROGRAM_ENDED           ParticipantCodeErrorReason = 7
-	ParticipantCodeErrorReason_INTERNAL_ERROR          ParticipantCodeErrorReason = 8
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_ALP_ID_ALREADY_HAS_CODE ParticipantCodeErrorReason = 4
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NAME_MISSING    ParticipantCodeErrorReason = 5
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NOT_FOUND       ParticipantCodeErrorReason = 6
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PROGRAM_ENDED           ParticipantCodeErrorReason = 7
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_INTERNAL_ERROR          ParticipantCodeErrorReason = 8
 )
 
 // Enum value maps for ParticipantCodeErrorReason.
 var (
 	ParticipantCodeErrorReason_name = map[int32]string{
 		0: "PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED",
-		1: "PARTICIPANT_CODE_USED",
-		2: "PARTICIPANT_CODE_NOT_FOUND",
-		3: "PARTICIPANT_CODE_INVALID_PARAMS",
-		4: "ALP_ID_ALREADY_HAS_CODE",
-		5: "PROGRAM_NAME_MISSING",
-		6: "PROGRAM_NOT_FOUND",
-		7: "PROGRAM_ENDED",
-		8: "INTERNAL_ERROR",
+		1: "PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_USED",
+		2: "PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_NOT_FOUND",
+		3: "PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_INVALID_PARAMS",
+		4: "PARTICIPANT_CODE_ERROR_REASON_ALP_ID_ALREADY_HAS_CODE",
+		5: "PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NAME_MISSING",
+		6: "PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NOT_FOUND",
+		7: "PARTICIPANT_CODE_ERROR_REASON_PROGRAM_ENDED",
+		8: "PARTICIPANT_CODE_ERROR_REASON_INTERNAL_ERROR",
 	}
 	ParticipantCodeErrorReason_value = map[string]int32{
-		"PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED": 0,
-		"PARTICIPANT_CODE_USED":                     1,
-		"PARTICIPANT_CODE_NOT_FOUND":                2,
-		"PARTICIPANT_CODE_INVALID_PARAMS":           3,
-		"ALP_ID_ALREADY_HAS_CODE":                   4,
-		"PROGRAM_NAME_MISSING":                      5,
-		"PROGRAM_NOT_FOUND":                         6,
-		"PROGRAM_ENDED":                             7,
-		"INTERNAL_ERROR":                            8,
+		"PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED":                     0,
+		"PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_USED":           1,
+		"PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_NOT_FOUND":      2,
+		"PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_INVALID_PARAMS": 3,
+		"PARTICIPANT_CODE_ERROR_REASON_ALP_ID_ALREADY_HAS_CODE":         4,
+		"PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NAME_MISSING":            5,
+		"PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NOT_FOUND":               6,
+		"PARTICIPANT_CODE_ERROR_REASON_PROGRAM_ENDED":                   7,
+		"PARTICIPANT_CODE_ERROR_REASON_INTERNAL_ERROR":                  8,
 	}
 )
 
@@ -1757,17 +1757,17 @@ const file_research_pillars_types_proto_rawDesc = "" +
 	"CodeStatus\x12\n" +
 	"\n" +
 	"\x06unused\x10\x00\x12\b\n" +
-	"\x04used\x10\x01*\xa0\x02\n" +
+	"\x04used\x10\x01*\x90\x04\n" +
 	"\x1aParticipantCodeErrorReason\x12-\n" +
-	")PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED\x10\x00\x12\x19\n" +
-	"\x15PARTICIPANT_CODE_USED\x10\x01\x12\x1e\n" +
-	"\x1aPARTICIPANT_CODE_NOT_FOUND\x10\x02\x12#\n" +
-	"\x1fPARTICIPANT_CODE_INVALID_PARAMS\x10\x03\x12\x1b\n" +
-	"\x17ALP_ID_ALREADY_HAS_CODE\x10\x04\x12\x18\n" +
-	"\x14PROGRAM_NAME_MISSING\x10\x05\x12\x15\n" +
-	"\x11PROGRAM_NOT_FOUND\x10\x06\x12\x11\n" +
-	"\rPROGRAM_ENDED\x10\a\x12\x12\n" +
-	"\x0eINTERNAL_ERROR\x10\bB<Z:github.com/d4l-data4life/grpc-modules/pkg/research-pillarsb\x06proto3"
+	")PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED\x10\x00\x127\n" +
+	"3PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_USED\x10\x01\x12<\n" +
+	"8PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_NOT_FOUND\x10\x02\x12A\n" +
+	"=PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_INVALID_PARAMS\x10\x03\x129\n" +
+	"5PARTICIPANT_CODE_ERROR_REASON_ALP_ID_ALREADY_HAS_CODE\x10\x04\x126\n" +
+	"2PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NAME_MISSING\x10\x05\x123\n" +
+	"/PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NOT_FOUND\x10\x06\x12/\n" +
+	"+PARTICIPANT_CODE_ERROR_REASON_PROGRAM_ENDED\x10\a\x120\n" +
+	",PARTICIPANT_CODE_ERROR_REASON_INTERNAL_ERROR\x10\bB<Z:github.com/d4l-data4life/grpc-modules/pkg/research-pillarsb\x06proto3"
 
 var (
 	file_research_pillars_types_proto_rawDescOnce sync.Once
