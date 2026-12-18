@@ -326,6 +326,75 @@ func (CodeStatus) EnumDescriptor() ([]byte, []int) {
 	return file_research_pillars_types_proto_rawDescGZIP(), []int{4}
 }
 
+type ParticipantCodeErrorReason int32
+
+const (
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED                ParticipantCodeErrorReason = 0
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_USED      ParticipantCodeErrorReason = 1
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_NOT_FOUND ParticipantCodeErrorReason = 2
+	// Participation code or ALP ID missing from the request.
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_INVALID_PARAMS ParticipantCodeErrorReason = 3
+	// The donor (ALP ID) already has a different participation code.
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_ALP_ID_ALREADY_HAS_CODE ParticipantCodeErrorReason = 4
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NAME_MISSING    ParticipantCodeErrorReason = 5
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NOT_FOUND       ParticipantCodeErrorReason = 6
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_PROGRAM_ENDED           ParticipantCodeErrorReason = 7
+	ParticipantCodeErrorReason_PARTICIPANT_CODE_ERROR_REASON_INTERNAL_ERROR          ParticipantCodeErrorReason = 8
+)
+
+// Enum value maps for ParticipantCodeErrorReason.
+var (
+	ParticipantCodeErrorReason_name = map[int32]string{
+		0: "PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED",
+		1: "PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_USED",
+		2: "PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_NOT_FOUND",
+		3: "PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_INVALID_PARAMS",
+		4: "PARTICIPANT_CODE_ERROR_REASON_ALP_ID_ALREADY_HAS_CODE",
+		5: "PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NAME_MISSING",
+		6: "PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NOT_FOUND",
+		7: "PARTICIPANT_CODE_ERROR_REASON_PROGRAM_ENDED",
+		8: "PARTICIPANT_CODE_ERROR_REASON_INTERNAL_ERROR",
+	}
+	ParticipantCodeErrorReason_value = map[string]int32{
+		"PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED":                     0,
+		"PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_USED":           1,
+		"PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_NOT_FOUND":      2,
+		"PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_INVALID_PARAMS": 3,
+		"PARTICIPANT_CODE_ERROR_REASON_ALP_ID_ALREADY_HAS_CODE":         4,
+		"PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NAME_MISSING":            5,
+		"PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NOT_FOUND":               6,
+		"PARTICIPANT_CODE_ERROR_REASON_PROGRAM_ENDED":                   7,
+		"PARTICIPANT_CODE_ERROR_REASON_INTERNAL_ERROR":                  8,
+	}
+)
+
+func (x ParticipantCodeErrorReason) Enum() *ParticipantCodeErrorReason {
+	p := new(ParticipantCodeErrorReason)
+	*p = x
+	return p
+}
+
+func (x ParticipantCodeErrorReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ParticipantCodeErrorReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_research_pillars_types_proto_enumTypes[5].Descriptor()
+}
+
+func (ParticipantCodeErrorReason) Type() protoreflect.EnumType {
+	return &file_research_pillars_types_proto_enumTypes[5]
+}
+
+func (x ParticipantCodeErrorReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ParticipantCodeErrorReason.Descriptor instead.
+func (ParticipantCodeErrorReason) EnumDescriptor() ([]byte, []int) {
+	return file_research_pillars_types_proto_rawDescGZIP(), []int{5}
+}
+
 type Questionnaire struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -1688,7 +1757,17 @@ const file_research_pillars_types_proto_rawDesc = "" +
 	"CodeStatus\x12\n" +
 	"\n" +
 	"\x06unused\x10\x00\x12\b\n" +
-	"\x04used\x10\x01B<Z:github.com/d4l-data4life/grpc-modules/pkg/research-pillarsb\x06proto3"
+	"\x04used\x10\x01*\x90\x04\n" +
+	"\x1aParticipantCodeErrorReason\x12-\n" +
+	")PARTICIPANT_CODE_ERROR_REASON_UNSPECIFIED\x10\x00\x127\n" +
+	"3PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_USED\x10\x01\x12<\n" +
+	"8PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_NOT_FOUND\x10\x02\x12A\n" +
+	"=PARTICIPANT_CODE_ERROR_REASON_PARTICIPANT_CODE_INVALID_PARAMS\x10\x03\x129\n" +
+	"5PARTICIPANT_CODE_ERROR_REASON_ALP_ID_ALREADY_HAS_CODE\x10\x04\x126\n" +
+	"2PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NAME_MISSING\x10\x05\x123\n" +
+	"/PARTICIPANT_CODE_ERROR_REASON_PROGRAM_NOT_FOUND\x10\x06\x12/\n" +
+	"+PARTICIPANT_CODE_ERROR_REASON_PROGRAM_ENDED\x10\a\x120\n" +
+	",PARTICIPANT_CODE_ERROR_REASON_INTERNAL_ERROR\x10\bB<Z:github.com/d4l-data4life/grpc-modules/pkg/research-pillarsb\x06proto3"
 
 var (
 	file_research_pillars_types_proto_rawDescOnce sync.Once
@@ -1702,60 +1781,61 @@ func file_research_pillars_types_proto_rawDescGZIP() []byte {
 	return file_research_pillars_types_proto_rawDescData
 }
 
-var file_research_pillars_types_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_research_pillars_types_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
 var file_research_pillars_types_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_research_pillars_types_proto_goTypes = []any{
-	(TopicScope)(0),         // 0: proto.TopicScope
-	(InputType)(0),          // 1: proto.InputType
-	(Operator)(0),           // 2: proto.Operator
-	(Role)(0),               // 3: proto.Role
-	(CodeStatus)(0),         // 4: proto.CodeStatus
-	(*Questionnaire)(nil),   // 5: proto.Questionnaire
-	(*Question)(nil),        // 6: proto.Question
-	(*Coding)(nil),          // 7: proto.Coding
-	(*TopicInput)(nil),      // 8: proto.TopicInput
-	(*Answerset)(nil),       // 9: proto.Answerset
-	(*Answer)(nil),          // 10: proto.Answer
-	(*EnableWhen)(nil),      // 11: proto.EnableWhen
-	(*ItemVariable)(nil),    // 12: proto.ItemVariable
-	(*QuestionImage)(nil),   // 13: proto.QuestionImage
-	(*Diff)(nil),            // 14: proto.Diff
-	(*User)(nil),            // 15: proto.User
-	(*ProgramRole)(nil),     // 16: proto.ProgramRole
-	(*BlockedProgram)(nil),  // 17: proto.BlockedProgram
-	(*ParticipantCode)(nil), // 18: proto.ParticipantCode
-	(*Client)(nil),          // 19: proto.Client
-	(*DeviceToken)(nil),     // 20: proto.DeviceToken
-	(*AccessToken)(nil),     // 21: proto.AccessToken
-	nil,                     // 22: proto.Questionnaire.TitleEntry
-	nil,                     // 23: proto.Question.TextEntry
-	nil,                     // 24: proto.Answer.LanguagesEntry
-	(*structpb.Struct)(nil), // 25: google.protobuf.Struct
+	(TopicScope)(0),                 // 0: proto.TopicScope
+	(InputType)(0),                  // 1: proto.InputType
+	(Operator)(0),                   // 2: proto.Operator
+	(Role)(0),                       // 3: proto.Role
+	(CodeStatus)(0),                 // 4: proto.CodeStatus
+	(ParticipantCodeErrorReason)(0), // 5: proto.ParticipantCodeErrorReason
+	(*Questionnaire)(nil),           // 6: proto.Questionnaire
+	(*Question)(nil),                // 7: proto.Question
+	(*Coding)(nil),                  // 8: proto.Coding
+	(*TopicInput)(nil),              // 9: proto.TopicInput
+	(*Answerset)(nil),               // 10: proto.Answerset
+	(*Answer)(nil),                  // 11: proto.Answer
+	(*EnableWhen)(nil),              // 12: proto.EnableWhen
+	(*ItemVariable)(nil),            // 13: proto.ItemVariable
+	(*QuestionImage)(nil),           // 14: proto.QuestionImage
+	(*Diff)(nil),                    // 15: proto.Diff
+	(*User)(nil),                    // 16: proto.User
+	(*ProgramRole)(nil),             // 17: proto.ProgramRole
+	(*BlockedProgram)(nil),          // 18: proto.BlockedProgram
+	(*ParticipantCode)(nil),         // 19: proto.ParticipantCode
+	(*Client)(nil),                  // 20: proto.Client
+	(*DeviceToken)(nil),             // 21: proto.DeviceToken
+	(*AccessToken)(nil),             // 22: proto.AccessToken
+	nil,                             // 23: proto.Questionnaire.TitleEntry
+	nil,                             // 24: proto.Question.TextEntry
+	nil,                             // 25: proto.Answer.LanguagesEntry
+	(*structpb.Struct)(nil),         // 26: google.protobuf.Struct
 }
 var file_research_pillars_types_proto_depIdxs = []int32{
-	22, // 0: proto.Questionnaire.title:type_name -> proto.Questionnaire.TitleEntry
-	6,  // 1: proto.Questionnaire.questions:type_name -> proto.Question
+	23, // 0: proto.Questionnaire.title:type_name -> proto.Questionnaire.TitleEntry
+	7,  // 1: proto.Questionnaire.questions:type_name -> proto.Question
 	1,  // 2: proto.Question.inputType:type_name -> proto.InputType
-	23, // 3: proto.Question.text:type_name -> proto.Question.TextEntry
-	9,  // 4: proto.Question.answerset:type_name -> proto.Answerset
-	25, // 5: proto.Question.config:type_name -> google.protobuf.Struct
-	11, // 6: proto.Question.enable_when:type_name -> proto.EnableWhen
-	6,  // 7: proto.Question.items:type_name -> proto.Question
-	13, // 8: proto.Question.image:type_name -> proto.QuestionImage
-	8,  // 9: proto.Question.input:type_name -> proto.TopicInput
-	12, // 10: proto.Question.item_variables:type_name -> proto.ItemVariable
-	7,  // 11: proto.Question.code:type_name -> proto.Coding
+	24, // 3: proto.Question.text:type_name -> proto.Question.TextEntry
+	10, // 4: proto.Question.answerset:type_name -> proto.Answerset
+	26, // 5: proto.Question.config:type_name -> google.protobuf.Struct
+	12, // 6: proto.Question.enable_when:type_name -> proto.EnableWhen
+	7,  // 7: proto.Question.items:type_name -> proto.Question
+	14, // 8: proto.Question.image:type_name -> proto.QuestionImage
+	9,  // 9: proto.Question.input:type_name -> proto.TopicInput
+	13, // 10: proto.Question.item_variables:type_name -> proto.ItemVariable
+	8,  // 11: proto.Question.code:type_name -> proto.Coding
 	0,  // 12: proto.TopicInput.scope:type_name -> proto.TopicScope
-	10, // 13: proto.Answerset.answers:type_name -> proto.Answer
-	24, // 14: proto.Answer.languages:type_name -> proto.Answer.LanguagesEntry
+	11, // 13: proto.Answerset.answers:type_name -> proto.Answer
+	25, // 14: proto.Answer.languages:type_name -> proto.Answer.LanguagesEntry
 	2,  // 15: proto.EnableWhen.operator:type_name -> proto.Operator
 	0,  // 16: proto.ItemVariable.scope:type_name -> proto.TopicScope
-	25, // 17: proto.Diff.change:type_name -> google.protobuf.Struct
-	15, // 18: proto.Diff.user:type_name -> proto.User
-	16, // 19: proto.User.programRoles:type_name -> proto.ProgramRole
+	26, // 17: proto.Diff.change:type_name -> google.protobuf.Struct
+	16, // 18: proto.Diff.user:type_name -> proto.User
+	17, // 19: proto.User.programRoles:type_name -> proto.ProgramRole
 	3,  // 20: proto.ProgramRole.role:type_name -> proto.Role
 	4,  // 21: proto.ParticipantCode.status:type_name -> proto.CodeStatus
-	25, // 22: proto.Client.extra:type_name -> google.protobuf.Struct
+	26, // 22: proto.Client.extra:type_name -> google.protobuf.Struct
 	23, // [23:23] is the sub-list for method output_type
 	23, // [23:23] is the sub-list for method input_type
 	23, // [23:23] is the sub-list for extension type_name
@@ -1780,7 +1860,7 @@ func file_research_pillars_types_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_research_pillars_types_proto_rawDesc), len(file_research_pillars_types_proto_rawDesc)),
-			NumEnums:      5,
+			NumEnums:      6,
 			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,

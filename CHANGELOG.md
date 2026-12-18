@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Machine-readable reasons for participant-code errors.
+
 ### Changed
 
 ### Deprecated
